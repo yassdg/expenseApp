@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary bg-opacity-75">
+    <div class="container-fluid">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand me-4" href="#">Expens Tracker</a>
+        </div>
+
+        <div class="ms-auto" *ngIf="authService.currentUser$ | async">
+            <a class="btn btn-outline-ligth me-2 text-white" [routerLink]="'/add'">
+                <i class="bi bi-plus-circle"></i>
+                Add transaction
+            </a>
+           
+            <a class="btn btn-outline-ligth me-2 text-white" (click)="authService.logout()">
+                <i class="bi bi-box-arrow-in-right me-1"></i>
+                Logout
+            </a>
+        </div>
+
+        <div class="ms-auto" *ngIf="!(authService.currentUser$ | async)">
+           
+            <a class="btn btn-outline-ligth me-2 text-white" [routerLink]="'/signup'">
+                <i class="bi bi-box-arrow-in-right me-1"></i>
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
